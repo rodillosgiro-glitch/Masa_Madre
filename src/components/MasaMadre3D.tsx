@@ -5,7 +5,7 @@ import * as THREE from 'three';
 
 type Burbuja = { pos: [number, number, number]; r: number };
 
-const FONDO_FRASCO = -1.0;
+const FONDO_FRASCO = -0.92;
 
 function JarGroup() {
   const group = useRef<THREE.Group>(null);
@@ -93,7 +93,7 @@ function JarGroup() {
     // Ciclo de fermentación: la masa sube desde el fondo hasta llenar el frasco
     const t = state.clock.elapsedTime;
     const p = 0.5 - 0.5 * Math.cos(t * 0.35); // 0→1→0, suave (por tiempo, no por fps)
-    const altura = 0.35 + p * 1.0
+    const altura = 0.35 + p * 0.92
     ;          // tope calculado para no atravesar la tapa
     if (cuerpoRef.current) {
       cuerpoRef.current.scale.y = altura;
@@ -142,7 +142,7 @@ function JarGroup() {
 
 
       {/* Masa madre: cuerpo cilíndrico que llena el frasco + cúpula burbujeante */}
-      <Float speed={1.5} rotationIntensity={0} floatIntensity={0.1}>
+      <Float speed={1.5} rotationIntensity={0} floatIntensity={0.04}>
         <mesh ref={cuerpoRef} position={[0, FONDO_FRASCO + 0.5, 0]}>
           <cylinderGeometry args={[0.88, 0.88, 1, 48]} />
           <MeshDistortMaterial

@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import './Footer.css'
 
 function Footer() {
@@ -6,17 +5,14 @@ function Footer() {
     <footer className="footer">
       <div className="footer-content">
         <div className="footer-brand">
-          <span className="footer-logo">MASA MADRE</span>
-          <p className="footer-tagline">Fortalecimiento a la panificación artesanal</p>
+          <span className="footer-logo">Masa Madre</span>
+          <p className="footer-tagline">"Transferencia tecnológica para fortalecer la panificación artesanal con masa madre en panaderías populares y rurales de Colombia."</p>
         </div>
 
-        <nav className="footer-nav">
-          <Link to="/">Inicio</Link>
-          <Link to="/recetas">Recetas</Link>
-        </nav>
-
         <div className="footer-info">
-          <p>Soacha - Cundinamarca</p>
+          <p>Autoría y coautoría</p>
+          <p>Carolina Cárdenas Herrera, Wilson Quintero Córdoba.</p>
+          <p>Soacha, Cundinamarca</p>
           <p>© 2026 · Proyecto SENA</p>
         </div>
       </div>

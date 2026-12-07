@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
+import PanesFlotantes from '../components/PanesFlotantes';
 import './Recetas.css';
 
 interface Receta {
@@ -33,7 +34,7 @@ const recetasData: Receta[] = [
     ],
     pasos: [
       {
-        texto: "Unir todos los ingredientes y dejar reposar de 20 minutos a una hora para realizar la autólisis. (Todos menos la sal)"
+        texto: "Unir todos los ingredientes, menos la sal, y dejar reposar de 20 minutos a una hora para realizar la autólisis."
       },
       {
         texto: [
@@ -96,7 +97,7 @@ const recetasData: Receta[] = [
     ],
     pasos: [
       {
-        texto: "En una sartén engrasada con una grasa termoestable de buena calidad como ghee, grasa de cerdo o vaca, aceite de oliva o de coco"
+        texto: "Engrasar una sartén con una grasa termoestable de buena calidad como ghee, grasa de cerdo o vaca, aceite de oliva o de coco."
       },
       {
         texto: "En un cuenco unir la masa madre, una pizca de sal y pimienta, nuestro queso rallado y cuando ya esté todo listo para cocinar, nuestro bicarbonato."
@@ -128,19 +129,19 @@ const recetasData: Receta[] = [
     ],
     pasos: [
       {
-        texto: "Unir el agua, la harina y la masa madre, realizar una autolisis como siempre."
+        texto: "Unir el agua, la harina y la masa madre, realizar una autólisis como siempre."
       },
       {
         texto: "Agregar la sal diluida en un poco del agua de la receta y luego incorporarla con plegados."
       },
       {
         texto: [
-          "Haz 4 a 6 plegados separados por un reposo de 30 minutos.",
-          "Fermentar la masa en el bowl en bloque por 6 hs en invierno y 4 hs en verano o hasta que crezca por lo menos un 30% y se vea gasificada."
+          "Hacer de 4 a 6 plegados separados por un reposo de 30 minutos.",
+          "Fermentar la masa en el bowl en bloque por 6 horas en invierno y 4 horas en verano, o hasta que crezca por lo menos un 30% y se vea gasificada."
         ]
       },
       {
-        texto: "Llevar a la mesada y armar los moldes sin desgasificar, enrollando dos veces en sentido de cruz como se explica en el curso para crear una buena tensión"
+        texto: "Llevar a la mesada y armar los moldes sin desgasificar, enrollando dos veces en sentido de cruz como se explica en el curso para crear una buena tensión."
       },
       {
         texto: "Leudar a temperatura ambiente o en frío en la nevera hasta que crezca y llevar al horno máximo (230 a 250 grados) por 40 minutos."
@@ -174,7 +175,7 @@ const recetasData: Receta[] = [
         ]
       },
       {
-        texto: "Amasar vigorosamente con máquina (10 minutos en velocidad media) o a mano por 20 minutos. Incorporar en 3 tandas la manteca y amasar hasta que cada poquito sea incorporado a la masa antes de agregar las tandas de manteca siguientes."
+        texto: "Amasar vigorosamente con máquina (10 minutos en velocidad media) o a mano por 20 minutos. Incorporar la manteca en 3 tandas, amasando hasta integrar cada porción antes de agregar la siguiente."
       },
       {
         texto: [
@@ -190,288 +191,233 @@ const recetasData: Receta[] = [
     id: 6,
     slug: "pan-de-papa-criolla",
     nombre: "PAN DE PAPA CRIOLLA",
-    tiempo: "12 horas",
-    dificultad: "Intermedio",
-    imagenPortada: "/image/masaMadre.jpeg",
+    tiempo: "14-18 horas",
+    dificultad: "Avanzado",
+    imagenPortada: "/image/pan-de-papa.jpg",
     ingredientes: [
-      {cantidad:"850 gramos", item:"Harina de trigo"},
-      {cantidad:"500 ml", item:"Agua"},
-      {cantidad:"300 gramos", item:"Masa madre"},
-      {cantidad:"150 gramos", item:"Puré de papa criolla"},
-      {cantidad:"20 gramos", item:"Sal"},
-      {cantidad:"20 ml", item:"Aceite de oliva"},
-      {cantidad:"30 gramos", item:"Cúrcuma"}
+      {cantidad:"850 gramos", item:"harina de trigo"},
+      {cantidad:"500 ml", item:"agua"},
+      {cantidad:"300 gramos", item:"masa madre"},
+      {cantidad:"150 gramos", item:"puré de papa criolla"},
+      {cantidad:"20 gramos", item:"sal"},
+      {cantidad:"20 ml", item:"aceite de oliva"},
+      {cantidad:"30 gramos", item:"cúrcuma"}
     ],
     pasos: [
       {
-        texto:"Balancear la fórmula."
+        texto:"Mezcla la harina con el puré de papa criolla, la masa madre y 220 g de agua. Déjalo reposar 30-40 minutos."
       },
       {
-        texto: [
-          "1. Pesar y medir todos los ingredientes.",
-          "2. Hornear la papa criolla con sal, pimienta y aceite de oliva y hacer puré.",
-          "3. Mezclar la harina, agua, puré, cúrcuma, aceite de oliva y masa madre y se acondiciona.",
-          "4. Dejar en reposo por 2 horas realizando dobleces cada 30 minutos.",
-          "5. Fermentar en bloque a temperatura ambiente de 18 °C a 25 °C, 6 horas aprox. hasta duplicar su volumen.",
-          "6. Dividir la masa de acuerdo al peso deseado.",
-          "7. Moldear o formar cada pan.",
-          "8. Fermentar en frío 12 horas.",
-          "9. Con un palo de pincho impregnado de cacao hacer huecos, para simular los ojos de la papa criolla.",
-          "10. Temperatura de horno de acuerdo al tamaño: piezas grandes, menor temperatura y mayor tiempo (170 °C por 25 minutos aprox.); piezas pequeñas, mayor temperatura y menor tiempo (200 °C por 15 minutos aprox.).",
-          "11. Enfriamiento durante 4 horas.",
-          "12. Empaque y comercialización.",
-          "Nota: La masa madre debe haberse refrescado con 4 horas de anterioridad."
-        ]
+        texto: 
+          "Agrega la sal y el agua restante si la masa lo requiere, incorpora la mantequilla y amasa hasta obtener una textura suave y elástica."
+        
+      },
+      {
+        texto: 
+          "Realiza 3 tandas de plegados cada 30 minutos. Déjala leudar a temperatura ambiente hasta obtener una textura suave y elástica."
+        
+      },
+      {
+        texto:"Dar forma de hogaza. Fermentar en frío (nevera) por 12-16 horas o a temperatura ambiente por 2 horas. Hornear a 220 °C con vapor durante 20 minutos, luego bajar a 200 °C sin vapor por otros 20 minutos."
       }
     ],
-    imagen: "/image/masaMadre.jpeg"
+    imagen: "/image/pan-de-papa.jpg"
   },  
   {
     id: 7,
     slug: "pan-de-banano-y-cacao",
     nombre: "PAN DE BANANO Y CACAO",
-    tiempo: "6 horas",
+    tiempo: "5-6 horas",
     dificultad: "Principiante",
-    imagenPortada: "/image/masaMadre.jpeg",
+    imagenPortada: "/image/pan-de-banano.jpg",
     ingredientes: [
-      {cantidad: "950 gramos", item: "Harina de trigo"},
-      {cantidad: "400 gramos", item: "Masa madre"},
-      {cantidad: "50 gramos", item: "Cacao"},
-      {cantidad: "300 gramos", item: "Chocolate"},
-      {cantidad: "300 gramos", item: "Banano"},
-      {cantidad: "300 ml", item: "Agua"},
-      {cantidad: "10 gramos", item: "Sal"}
+      {cantidad: "950 gramos", item: "harina de trigo"},
+      {cantidad: "400 gramos", item: "masa madre"},
+      {cantidad: "50 gramos", item: "cacao"},
+      {cantidad: "300 gramos", item: "chocolate"},
+      {cantidad: "300 gramos", item: "banano"},
+      {cantidad: "300 ml", item: "agua"},
+      {cantidad: "10 gramos", item: "sal"}
       
     ],
     pasos: [
-      {texto: "Balancear la fórmula."},
-      {texto: [
-        "1. Pesar y medir todos los ingredientes.",
-        "2. Elaborar puré de banano.",
-        "3. Mezclar harina, cacao, sal y adicionar agua.",
-        "4. Incorporar masa madre y agregar puré.",
-        "5. Acondicionar la masa (dar punto).",
-        "6. Al final del amasado agregar chocolate troceado o en chips.",
-        "7. Reposo de la masa por 2 horas plegando cada 30 minutos.",
-        "8. Dividir la masa de acuerdo al peso deseado.",
-        "9. Plegar cada pieza de 2 a 3 veces a fin de generar fuerza.",
-        "10. Fermentación en frío de 10 a 14 horas.",
-        "11. Moldear o formar cada pan.",
-        "12. Colocar en lata engrasada o enharinada.",
-        "13. Fermentación final de 1 a 2 horas a una temperatura de 30 °C y una humedad relativa de 60%.",
-        "14. Espolvorear cacao con tamiz.",
-        "15. Decorar, hacer cortes con cuchilla.",
-        "16. Temperatura de horno de acuerdo al tamaño: piezas grandes, menor temperatura y mayor tiempo (170 °C por 25 minutos aprox.); piezas pequeñas, mayor temperatura y menor tiempo (200 °C por 15 minutos aprox.).",
-        "17. Enfriamiento durante 4 horas.",
-        "18. Empaque y comercialización.",
-        "Nota: La masa madre debe haberse refrescado con 4 horas de anterioridad."
-      ]}
+      {texto: "Tamizamos la harina con el cacao, mezclamos con el agua, la masa madre, el puré de banano y el azúcar. Dejamos reposar 30 minutos."}
+      ,
+      {texto:"Agregamos la sal, amasamos y vamos incorporando los chips de chocolate al final del amasado o durante el primer plegado."}
+      ,
+      {texto:"Fermentamos en bloque durante 4-5 horas a temperatura ambiente con 3 plegados."}
+      ,
+      {texto:"En un molde, dejamos fermentar hasta que llene el molde y horneamos a 190 °C durante 35-40 minutos."}
+  
     ],
-    imagen: "/image/masaMadre.jpeg"
+    imagen: "/image/pan-de-banano.jpg"
   },
  {
   id: 8,
   slug: "pan-de-ahuyama",
-  nombre: "PAN DE AHUYAMA",
-  tiempo: "6 horas",
-  dificultad: "Avanzado",
-  imagenPortada: "/image/masaMadre.jpeg",
+  nombre: "PAN DE AUYAMA",
+  tiempo: "4-5 horas",
+  dificultad: "Intermedio",
+  imagenPortada: "/image/pan-de-ahuyama.jpg",
   ingredientes: [
-    {cantidad:"1000 gramos", item: "Harina de trigo"},
-    {cantidad:"400 gramos", item: "Ahuyama"},
-    {cantidad:"400 gramos", item: "Masa madre"},
-    {cantidad:"400 ml", item:"Agua"},
-    {cantidad:"22 gramos", item:"Sal"},
-    {cantidad:"100 gramos", item:"Aceite de oliva"},
-    {cantidad:"150 gramos", item:"Semillas de calabaza"},
-    {cantidad:"5 gramos", item:"Cúrcuma"}
+    {cantidad:"1000 gramos", item: "harina de trigo"},
+    {cantidad:"400 gramos", item: "auyama"},
+    {cantidad:"400 gramos", item: "masa madre"},
+    {cantidad:"400 ml", item:"agua"},
+    {cantidad:"22 gramos", item:"sal"},
+    {cantidad:"100 gramos", item:"aceite de oliva"},
+    {cantidad:"150 gramos", item:"semillas de calabaza"},
+    {cantidad:"5 gramos", item:"cúrcuma"}
 
   ],
   pasos: [
-    {texto: "Balancear la fórmula."},
-    {texto: [
-      "1. Pesar y medir todos los ingredientes.",
-      "2. Elaborar puré de ahuyama.",
-      "3. Mezclar harina, masa madre, sal y adicionar agua.",
-      "4. Cocinar ahuyama en trozos con sal y aceite de oliva a 180 °C por 30 minutos.",
-      "5. Retirar la cáscara y hacer puré.",
-      "6. Mezclar la harina de trigo, puré de ahuyama, cúrcuma, aceite de oliva, agua, sal y masa madre.",
-      "7. Al final de la etapa anterior agregar las semillas de calabaza.",
-      "8. Acondicionar (dar punto).",
-      "9. Reposo de 2 horas dando pliegues cada 30 minutos.",
-      "10. Dividir la masa de acuerdo al peso deseado.",
-      "11. Plegar cada pieza de 2 a 3 veces a fin de generar fuerza.",
-      "12. Fermentación en frío de 12 a 18 horas.",
-      "13. Moldear o formar cada pan.",
-      "14. Colocar en lata engrasada o enharinada.",
-      "15. Fermentación final de 1 a 2 horas a una temperatura de 30 °C y una humedad relativa de 60%.",
-      "16. Decorar amarrando la masa con 3 pitas cruzadas y hacer cortes con cuchilla.",
-      "17. Hornear a temperatura de acuerdo al tamaño.",
-      "18. Enfriamiento durante 4 horas.",
-      "19. Empaque y comercialización.",
-      "Nota: La masa madre debe haberse refrescado con 4 horas de anterioridad."
-    ]}
+    {texto: "Mezcla la harina, la masa madre, el puré de auyama, la miel y la mayor parte del agua. Deja reposar 40 minutos."},
+    {texto: "Añade la sal y amasa hasta que la masa esté homogénea."},
+    {texto: "Incorpora el aceite de oliva y las semillas de calabaza."},
+    {texto: "Acondiciona la masa y deja reposar 2 horas con plegados cada 30 minutos."},
+    {texto: "Divide la masa y pliega cada pieza de 2 a 3 veces para generar fuerza."},
+    {texto: "Fermenta en frío de 12 a 18 horas."},
+    {texto: "Moldea cada pan y colócalo en una lata engrasada o enharinada."},
+    {texto: "Fermentación final de 1 a 2 horas a 30 °C con 60% de humedad relativa."},
+    {texto: "Decora amarrando la masa con 3 pitas cruzadas y haciendo cortes con cuchilla."},
+    {texto: "Hornea a temperatura según el tamaño del pan."},
+    {texto: "Nota: la masa madre debe haberse refrescado con 4 horas de anterioridad."}
   ],
-  imagen: "/image/masaMadre.jpeg"
+  imagen: "/image/pan-de-ahuyama.jpg"
  },
   {
     id: 9,
     slug: "pan-de-naranja",
     nombre: "PAN DE NARANJA",
     tiempo: "6 horas",
-    dificultad: "Avanzado",
-    imagenPortada: "/image/masaMadre.jpeg",
+    dificultad: "Principiante",
+    imagenPortada: "/image/pan-de-naranja.jpg",
     ingredientes: [
-      {cantidad:"1000 gramos", item: "Harina de trigo"},
-      {cantidad:"300 gramos", item: "Zumo de naranja"},
-      {cantidad:"400 gramos", item: "Masa madre"},
-      {cantidad:"300 ml", item:"Agua"},
-      {cantidad:"10 gramos", item:"Sal"},
-      {cantidad:"200 gramos", item:"Miel"},
-      {cantidad:"5 gramos", item:"Ralladura de naranja"},
-      {cantidad:"200 gramos", item:"Naranja confitada"}
+      {cantidad:"1000 gramos", item: "harina de trigo"},
+      {cantidad:"300 gramos", item: "zumo de naranja"},
+      {cantidad:"400 gramos", item: "masa madre"},
+      {cantidad:"300 ml", item:"agua"},
+      {cantidad:"10 gramos", item:"sal"},
+      {cantidad:"200 gramos", item:"miel"},
+      {cantidad:"5 gramos", item:"ralladura de naranja"},
+      {cantidad:"200 gramos", item:"naranja confitada"}
 
     ],
     pasos: [
-      {texto: "Balancear la fórmula y pensar y medir todos los ingredientes."},
-      {texto: [
-        "1. Hervir las cáscaras 8 veces cambiando el agua para eliminar el amargor.",
-        "2. Confitarlas en almíbar (70 % agua, 30 % azúcar) durante 3 días consecutivos. Guardar en recipiente hermético (se conserva hasta 1 año).",
-        "3. Mezclar la harina, agua, zumo de naranja, miel, ralladura de naranja, sal y masa madre.",
-        "4. Acondicionar (dar punto).",
-        "5. Incorporar la cáscara de naranja confitada suavemente.",
-        "6. Reposo de 2 horas dando pliegues cada 30 minutos.",
-        "7. Dividir la masa de acuerdo al peso deseado.",
-        "8. Plegar cada pieza de 2 a 3 veces a fin de generar fuerza.",
-        "9. Fermentación de 6 horas a temperatura ambiente o hasta duplicar su volumen.",
-        "10. Fermentación en frío de 12 a 18 horas.",
-        "11. Moldear o formar cada pan y colocar en lata engrasada o enharinada.",
-        "12. Fermentación final de 1 a 2 horas, a una temperatura de 30 °C y una humedad relativa de 60%.",
-        "13. Espolvorear harina tamizada.",
-        "14. Hornear a temperatura de acuerdo al tamaño.",
-        "15. Enfriamiento durante 4 horas.",
-        "16. Empaque y comercialización.",
-        "Nota: La masa madre debe haberse refrescado con 4 horas de anterioridad."
-      ]}
-    ],
-    imagen: "/image/masaMadre.jpeg"
+      
+      {texto: "Hervir las cáscaras 8 veces cambiando el agua para eliminar el amargor."},
+      {texto:"Confitarlas en almíbar (70% agua, 30% azúcar) durante 3 días consecutivos. Guardar en recipiente hermético (se conservan hasta 1 año)."},
+      {texto:"Mezclar la harina, agua, zumo de naranja, miel, ralladura de naranja, sal y masa madre."},
+      {texto:"Incorporar la cáscara de naranja confitada suavemente."},
+      {texto:"Reposo de 2 horas dando plegados cada 30 minutos."},
+      {texto:"Dividir la masa de acuerdo al peso deseado."},
+      {texto:"Plegar cada pieza de 2 a 3 veces a fin de generar fuerza."},
+      {texto:"Fermentación de 6 horas a temperatura ambiente o hasta duplicar su volumen."},
+      {texto:"Fermentación en frío de 12 a 18 horas."},
+      {texto:"Moldear o formar cada pan y colocar en lata engrasada o enharinada."},
+      {texto:"Fermentación final de 1 a 2 horas, a una temperatura de 30 °C y una humedad relativa de 60%."},
+      {texto:"Espolvorear harina tamizada."},
+      {texto:"Hornear a temperatura de acuerdo al tamaño."}
+        ],
+
+    imagen: "/image/pan-de-naranja.jpg"
   },
   {
     id: 10,
     slug: "pan-de-santarrosano",
-    nombre: "PAN DE SANTARROSANO",
-    tiempo: "6 horas",
-    dificultad: "Avanzado",
-    imagenPortada: "/image/masaMadre.jpeg",
+    nombre: "PAN SANTARROSANO",
+    tiempo: "6-8 horas",
+    dificultad: "Intermedio",
+    imagenPortada: "/image/pan-santarosano.jpg",
     ingredientes: [
-      {cantidad:"1000 gramos", item: "Harina de trigo"},
-      {cantidad:"200 gramos", item: "Chorizo santarrosano"},
-      {cantidad:"400 gramos", item: "Masa madre"},
-      {cantidad:"650 ml", item:"Agua"},
-      {cantidad:"20 gramos", item:"Sal"},
-      {cantidad:"150 gramos", item:"Aceite de oliva"},
-      {cantidad:"300 gramos", item:"Queso doble crema"}
+      {cantidad:"1000 gramos", item: "harina de trigo"},
+      {cantidad:"200 gramos", item: "chorizo santarrosano"},
+      {cantidad:"400 gramos", item: "masa madre"},
+      {cantidad:"650 ml", item:"agua"},
+      {cantidad:"20 gramos", item:"sal"},
+      {cantidad:"150 gramos", item:"aceite de oliva"},
+      {cantidad:"300 gramos", item:"queso doble crema"}
 
     ],
     pasos: [
-      {texto: "Balancear la fórmula."},
-      {texto: [
-        "1. Pesar y medir todos los ingredientes.",
-        "2. Sofreír el chorizo picado, dejar enfriar.",
-        "3. Mezclar los ingredientes base: harina, agua, aceite de oliva, sal y masa madre.",
-        "4. Acondicionar (dar punto).",
-        "5. Incorporar el chorizo frío y parte del queso rallado.",
-        "6. Reposo de 2 horas dando pliegues cada 30 minutos.",
-        "7. Estirar en bandeja (focaccia).",
-        "8. Fermentación de 6 horas a temperatura ambiente o hasta duplicar su volumen.",
-        "9. Fermentación en frío de 12 a 18 horas.",
-        "10. Decorar con el resto del queso y aceite de oliva.",
-        "11. Temperatura de horno de acuerdo al tamaño: piezas grandes, menor temperatura y mayor tiempo (170 °C por 25 minutos aprox.); piezas pequeñas, mayor temperatura y menor tiempo (200 °C por 15 minutos aprox.).",
-        "12. Enfriamiento durante 4 horas.",
-        "13. Empacar y comercializar.",
-        "Nota: La masa madre debe haberse refrescado con 4 horas de anterioridad."
-      ]}
+      
+      {texto:"Pesar y medir todos los ingredientes."},
+      {texto:"Sofreír el chorizo picado, dejar enfriar."},
+      {texto:"Mezclar los ingredientes base: harina, agua, aceite de oliva, sal y masa madre."},
+      {texto:"Incorporar el chorizo frío y parte del queso rallado."},
+      {texto:"Reposo de 2 horas dando plegados cada 30 minutos."},
+      {texto:"Estirar en bandeja (focaccia)."},
+      {texto:"Fermentación de 6 horas a temperatura ambiente o hasta duplicar su volumen."},
+      {texto:"Fermentación en frío de 12 a 18 horas."},
+      {texto:"Decorar con el resto del queso y aceite de oliva."},
+      {texto:"Temperatura de horno de acuerdo al tamaño: piezas grandes, menor temperatura y mayor tiempo (170 °C por 25 minutos aprox.); piezas pequeñas, mayor temperatura y menor tiempo (200 °C por 15 minutos aprox.)."}
+      
     ],
-    imagen: "/image/masaMadre.jpeg"
+    imagen: "/image/pan-santarosano.jpg"
   },
   {
     id: 11,
     slug: "pan-de-cafe",
     nombre: "PAN DE CAFÉ",
-    tiempo: "6 horas",
-    dificultad: "Avanzado",
-    imagenPortada: "/image/masaMadre.jpeg",
+    tiempo: "5 horas",
+    dificultad: "Intermedio",
+    imagenPortada: "/image/pan-cafe.jpg",
     ingredientes: [
-      {cantidad:"1000 gramos", item: "Harina de trigo"},
-      {cantidad:"50 gramos", item: "Café"},
-      {cantidad:"300 gramos", item: "Masa madre"},
-      {cantidad:"600 ml", item:"Agua"},
-      {cantidad:"10 gramos", item:"Sal"},
-      {cantidad:"180 gramos", item:"Miel"}
+      {cantidad:"1000 gramos", item: "harina de trigo"},
+      {cantidad:"50 gramos", item: "café"},
+      {cantidad:"300 gramos", item: "masa madre"},
+      {cantidad:"600 ml", item:"agua"},
+      {cantidad:"10 gramos", item:"sal"},
+      {cantidad:"180 gramos", item:"miel"}
 
     ],
     pasos: [
-      {texto: "Balancear la fórmula."},
-      {texto: [
-        "1. Pesar y medir todos los ingredientes.",
-        "2. Mezclar los ingredientes base: harina, agua, miel, café liofilizado, sal y masa madre.",
-        "3. Acondicionar (dar punto).",
-        "4. Reposo de 2 horas dando pliegues cada 30 minutos.",
-        "5. Dividir la masa de acuerdo al peso deseado.",
-        "6. Plegar cada pieza de 2 a 3 veces.",
-        "7. Fermentación en frío de 12 a 18 horas.",
-        "8. Moldear o formar cada pan.",
-        "9. Fermentación final de 1 a 2 horas, a una temperatura de 30 °C y una humedad relativa de 60%.",
-        "10. Decorar con cortes, simulando un grano de café.",
-        "11. Temperatura de horno de acuerdo al tamaño: piezas grandes, menor temperatura y mayor tiempo (170 °C por 25 minutos aprox.); piezas pequeñas, mayor temperatura y menor tiempo (200 °C por 15 minutos aprox.).",
-        "12. Enfriamiento durante 4 horas.",
-        "13. Empacar y comercializar.",
-        "Nota: La masa madre debe haberse refrescado con 4 horas de anterioridad."
-      ]}
+      {texto:"Pesar y medir todos los ingredientes."},
+      {texto:"Mezclar los ingredientes base: harina, agua, miel, café liofilizado, sal y masa madre."},
+      {texto:"Reposo de 2 horas dando plegados cada 30 minutos."},
+      {texto:"Dividir la masa de acuerdo al peso deseado."},
+      {texto:"Fermentación en frío de 12 a 18 horas."},
+      {texto:"Moldear o formar cada pan."},
+      {texto:"Fermentación final de 1 a 2 horas, a una temperatura de 30 °C y una humedad relativa de 60%."},
+      {texto:"Temperatura de horno de acuerdo al tamaño: piezas grandes, menor temperatura y mayor tiempo (170 °C por 25 minutos aprox.); piezas pequeñas, mayor temperatura y menor tiempo (200 °C por 15 minutos aprox.)."}
+        
+      
     ],
-    imagen: "/image/masaMadre.jpeg"
+    imagen: "/image/pan-cafe.jpg"
   },
   {
     id: 12,
     slug: "pan-de-semillas",
     nombre: "PAN DE SEMILLAS",
-    tiempo: "6 horas",
-    dificultad: "Avanzado",
-    imagenPortada: "/image/masaMadre.jpeg",
+    tiempo: "6-7 horas",
+    dificultad: "Intermedio",
+    imagenPortada: "/image/pan-de-semillas.jpg",
     ingredientes: [
-      {cantidad:"1000 gramos", item: "Harina de trigo"},
-      {cantidad:"100 gramos", item: "Aceite de oliva"},
-      {cantidad:"400 gramos", item: "Masa madre"},
-      {cantidad:"600 ml", item:"Agua"},
-      {cantidad:"22 gramos", item:"Sal"},
-      {cantidad:"100 gramos", item:"Linaza"},
-      {cantidad:"100 gramos", item:"Ajonjolí tostado"},
-      {cantidad:"100 gramos", item:"Chía"}
+      {cantidad:"1000 gramos", item: "harina de trigo"},
+      {cantidad:"100 gramos", item: "aceite de oliva"},
+      {cantidad:"400 gramos", item: "masa madre"},
+      {cantidad:"600 ml", item:"agua"},
+      {cantidad:"22 gramos", item:"sal"},
+      {cantidad:"100 gramos", item:"linaza"},
+      {cantidad:"100 gramos", item:"ajonjolí tostado"},
+      {cantidad:"100 gramos", item:"chía"}
 
     ],
     pasos: [
-      {texto: "Balancear la fórmula."},
-      {texto: [
-        "1. Pesar y medir todos los ingredientes.",
-        "2. Tostar el ajonjolí e hidratar chía y linaza en agua (en la misma cantidad) mínimo 2 horas antes.",
-        "3. Mezclar los ingredientes base: harina, agua, aceite de oliva, sal y masa madre.",
-        "4. Acondicionar (dar punto).",
-        "5. Incorporar las semillas hidratadas y el ajonjolí tostado.",
-        "6. Reposo de 2 horas dando pliegues cada 30 minutos.",
-        "7. Dividir la masa de acuerdo al peso deseado.",
-        "8. Plegar cada pieza de 2 a 3 veces a fin de generar fuerza.",
-        "9. Fermentación en frío de 12 a 18 horas.",
-        "10. Moldear o formar cada pan.",
-        "11. Colocar en lata engrasada o enharinada.",
-        "12. Fermentación final de 1 a 2 horas, a una temperatura de 30 °C y una humedad relativa de 60%.",
-        "13. Espolvorear con harina y hacer cortes decorativos.",
-        "14. Temperatura de horno de acuerdo al tamaño: piezas grandes, menor temperatura y mayor tiempo (170 °C por 25 minutos aprox.); piezas pequeñas, mayor temperatura y menor tiempo (200 °C por 15 minutos aprox.).",
-        "15. Enfriamiento durante 4 horas.",
-        "16. Empacar y comercializar.",
-        "Nota: La masa madre debe haberse refrescado con 4 horas de anterioridad."
-      ]}
+      {texto:"Pesar y medir todos los ingredientes."},
+      {texto:"Tostar el ajonjolí e hidratar chía y linaza en agua (en la misma cantidad) mínimo 2 horas antes."},
+      {texto:"Mezclar los ingredientes base: harina, agua, aceite de oliva, sal y masa madre."},
+      {texto:"Incorporar las semillas hidratadas y el ajonjolí tostado."},
+      {texto:"Reposo de 2 horas dando plegados cada 30 minutos."},
+      {texto:"Plegar cada pieza de 2 a 3 veces a fin de generar fuerza."},
+      {texto:"Fermentación en frío de 12 a 18 horas."},
+      {texto:"Moldear o formar cada pan y colocar en lata engrasada o enharinada."},
+      {texto:"Fermentación final de 1 a 2 horas, a una temperatura de 30 °C y una humedad relativa de 60%."},
+      {texto:"Espolvorear con harina y hacer cortes decorativos."},
+      {texto:"Temperatura de horno de acuerdo al tamaño: piezas grandes, menor temperatura y mayor tiempo (170 °C por 25 minutos aprox.); piezas pequeñas, mayor temperatura y menor tiempo (200 °C por 15 minutos aprox.)."}
+       
     ],
-    imagen: "/image/masaMadre.jpeg"
+    imagen: "/image/pan-de-semillas.jpg"
   },
   {
     id: 13,
@@ -479,40 +425,31 @@ const recetasData: Receta[] = [
     nombre: "PAN DE CHOCOLATE",
     tiempo: "6 horas",
     dificultad: "Intermedio",
-    imagenPortada: "/image/masaMadre.jpeg",
+    imagenPortada: "/image/pan-de-chocolate.jpg",
     ingredientes: [
-      {cantidad:"900 gramos", item:"Harina de trigo"},
-      {cantidad:"100 gramos", item: "Cacao"},
-      {cantidad:"400 gramos", item:"Masa madre"},
-      {cantidad:"420 gramos", item:"Agua"},
-      {cantidad:"10 gramos", item:"Sal"},
-      {cantidad:"150 gramos", item:"Mantequilla"},
-      {cantidad:"200 gramos", item:"Azúcar"},
-      {cantidad:"100 gramos", item:"Huevo"},
-      {cantidad:"50 gramos", item:"Leche en polvo"},
-      {cantidad:"300 gramos", item:"Chocolate"},
-      {cantidad:"5 gramos", item:"Canela"}
+      {cantidad:"900 gramos", item:"harina de trigo"},
+      {cantidad:"100 gramos", item: "cacao"},
+      {cantidad:"400 gramos", item:"masa madre"},
+      {cantidad:"420 gramos", item:"agua"},
+      {cantidad:"10 gramos", item:"sal"},
+      {cantidad:"150 gramos", item:"mantequilla"},
+      {cantidad:"200 gramos", item:"azúcar"},
+      {cantidad:"100 gramos", item:"huevo"},
+      {cantidad:"50 gramos", item:"leche en polvo"},
+      {cantidad:"300 gramos", item:"chocolate"},
+      {cantidad:"5 gramos", item:"canela"}
     ],
     pasos: [
-      {texto: "Balancear la fórmula, pesar y medir todos los ingredientes."},
-        {texto: [
-          "1. Mezclar harina y cacao; agregar sal, leche en polvo, canela y agua.",
-          "2. Adicionar azúcar, huevo, mantequilla y masa madre.",
-          "3. Acondicionar (dar punto).",
-          "4. Incorporar chocolate semiamargo troceado (si el clima es cálido se recomienda no agregar chocolate troceado ya que se funde).",
-          "5. Reposo de 2 horas dando pliegues cada 30 minutos.",
-          "6. Dividir la masa de acuerdo al peso deseado, y plegar cada pieza de 2 a 3 veces a fin de generar fuerza.",
-          "7. Fermentación en frío de 12 a 18 horas y moldear o formar cada pan.",
-          "8. Colocar en lata engrasada o enharinada.",
-          "9. Fermentación final de 1 a 3 horas aprox.",
-          "10. Espolvorear con harina y hacer cortes decorativos.",
-          "11. Hornear a temperatura de acuerdo al tamaño.",
-          "12. Enfriamiento durante 4 horas.",
-          "13. Empacar y comercializar.",
-          "Nota: La masa madre debe haberse refrescado 4 horas antes."
-        ]}  
+      {texto:"Mezclar harina y cacao; agregar sal, leche en polvo, canela y agua."},
+      {texto:"Adicionar azúcar, huevo, mantequilla y masa madre, acondicionar (dar punto)."},
+      {texto:"Incorporar chocolate semiamargo troceado (si el clima es cálido se recomienda no agregarlo, ya que se derrite)."},
+      {texto:"Reposo de 2 horas dando plegados cada 30 minutos."},
+      {texto:"Dividir la masa de acuerdo al peso deseado, y plegar cada pieza de 2 a 3 veces a fin de generar fuerza."},
+      {texto:"Fermentación en frío de 12 a 18 horas y moldear o formar cada pan."},
+      {texto:"Fermentación final de 1 a 3 horas aprox."},
+      {texto:"Espolvorear con harina y hacer cortes decorativos."},
     ],
-    imagen: "/image/masaMadre.jpeg"
+    imagen: "/image/pan-de-chocolate.jpg"
   },
   {
     id: 14,
@@ -520,36 +457,29 @@ const recetasData: Receta[] = [
     nombre: "PAN DE AVENA",
     tiempo: "4 horas",
     dificultad: "Principiante",
-    imagenPortada: "/image/masaMadre.jpeg",
+    imagenPortada: "/image/pan-de-avena.jpg",
     ingredientes: [
-      {cantidad: "850 gramos", item: "Harina de trigo"},
-      {cantidad: "150 gramos", item: "Avena de hojuelas"},
-      {cantidad: "300 gramos", item: "Masa madre"},
-      {cantidad: "650 ml", item: "Agua"},
-      {cantidad: "20 gramos", item:"Sal"},
-      {cantidad: "50 gramos", item:"Aceite de oliva"},
-      {cantidad: "100 gramos", item:"Miel de abejas"}
+      {cantidad: "850 gramos", item: "harina de trigo"},
+      {cantidad: "150 gramos", item: "avena en hojuelas"},
+      {cantidad: "300 gramos", item: "masa madre"},
+      {cantidad: "650 ml", item: "agua"},
+      {cantidad: "20 gramos", item:"sal"},
+      {cantidad: "50 gramos", item:"aceite de oliva"},
+      {cantidad: "100 gramos", item:"miel de abejas"}
     ],
     pasos: [
-      {texto: "Balancear la fórmula, pensar y medir todos los ingredientes."},
-      {texto: [
-        "1. Mezclar los ingredientes base: avena en hojuelas, agua, aceite de oliva, miel, sal y masa madre.",
-        "2. Acondicionar (dar punto).",
-        "3. Reposo de 2 horas dando pliegues cada 30 minutos.",
-        "4. Dividir la masa de acuerdo al peso deseado.",
-        "5. Plegar cada pieza de 2 a 3 veces a fin de generar fuerza.",
-        "6. Fermentación en frío de 12 a 18 horas.",
-        "7. Moldear o formar cada pan.",
-        "8. Colocar en lata engrasada o enharinada.",
-        "9. Fermentación final de 1 a 2 horas, a una temperatura de 30 °C y una humedad relativa de 60%.",
-        "10. Espolvorear con harina y hacer cortes decorativos.",
-        "11. Temperatura de horno de acuerdo al tamaño: piezas grandes, menor temperatura y mayor tiempo (170 °C por 25 minutos aprox.); piezas pequeñas, mayor temperatura y menor tiempo (200 °C por 15 minutos aprox.).",
-        "12. Enfriamiento durante 4 horas.",
-        "13. Empacar y comercializar.",
-        "Nota: La masa madre debe haberse refrescado con 4 horas de anterioridad."
-     ]}
+      {texto:"Mezclar los ingredientes base: avena en hojuelas, agua, aceite de oliva, miel, sal y masa madre. Acondicionar (dar punto)."},
+      {texto:"Reposo de 2 horas dando plegados cada 30 minutos."},
+      {texto:"Dividir la masa de acuerdo al peso deseado y plegar cada pieza de 2 a 3 veces a fin de generar fuerza."},
+      {texto:"Fermentación en frío de 12 a 18 horas."},
+      {texto:"Moldear o formar cada pan y colocar en lata engrasada o enharinada."},
+      {texto:"Fermentación final de 1 a 2 horas, a una temperatura de 30 °C y una humedad relativa de 60%."},
+      {texto:"Espolvorear con harina y hacer cortes decorativos."},
+      {texto:"Temperatura de horno de acuerdo al tamaño: piezas grandes, menor temperatura y mayor tiempo (170 °C por 25 minutos aprox.); piezas pequeñas, mayor temperatura y menor tiempo (200 °C por 15 minutos aprox.)."},
+      
+    
     ],
-    imagen: "/image/masaMadre.jpeg"
+    imagen: "/image/pan-de-avena.jpg"
   },
   {
     id: 15,
@@ -557,37 +487,28 @@ const recetasData: Receta[] = [
     nombre: "PAN DE REMOLACHA",
     tiempo: "2 horas",
     dificultad: "Principiante",
-    imagenPortada: "/image/masaMadre.jpeg",
+    imagenPortada: "/image/pan-de-remolacha.jpg",
     ingredientes: [
-      {cantidad: "800 gramos", item: "Harina de trigo"},
-      {cantidad: "200 gramos", item: "Remolacha"},
-      {cantidad: "400 gramos", item: "Masa madre"},
-      {cantidad: "500 ml", item: "Agua"},
-      {cantidad: "20 gramos", item: "Sal"},
-      {cantidad: "100 gramos", item: "Aceite de oliva"}
+      {cantidad: "800 gramos", item: "harina de trigo"},
+      {cantidad: "200 gramos", item: "remolacha"},
+      {cantidad: "400 gramos", item: "masa madre"},
+      {cantidad: "500 ml", item: "agua"},
+      {cantidad: "20 gramos", item: "sal"},
+      {cantidad: "100 gramos", item: "aceite de oliva"}
     ],
     pasos: [
-      {texto: "Balancear la fórmula, pesar y medir todos los ingredientes."},
-      {texto: [
-        "1. Cocer la remolacha, cortar en cubos pequeños y reservar el agua de cocción.",
-        "2. Mezclar los ingredientes base: harina, agua de cocción, aceite de oliva, sal y masa madre.",
-        "3. Acondicionar (dar punto).",
-        "4. Incorporar la remolacha en cubos al final del amasado.",
-        "5. Reposo de 2 horas dando pliegues cada 30 minutos.",
-        "6. Dividir la masa de acuerdo al peso deseado.",
-        "7. Plegar cada pieza de 2 a 3 veces a fin de generar fuerza.",
-        "8. Fermentación en frío de 12 a 18 horas.",
-        "9. Moldear o formar cada pan.",
-        "10. Colocar en lata engrasada o enharinada.",
-        "11. Fermentación final de 1 a 2 horas, a una temperatura de 30 °C y una humedad relativa de 60%.",
-        "12. Espolvorear con harina y colocar una rama de hierbabuena.",
-        "13. Hornear a temperatura de acuerdo al tamaño.",
-        "14. Enfriamiento durante 4 horas.",
-        "15. Empacar y comercializar.",
-        "Nota: La masa madre debe haberse refrescado con 4 horas de anterioridad."
-      ]}
+      {texto:"Cocer la remolacha, cortar en cubos pequeños y reservar el agua de cocción."},
+      {texto:"Mezclar los ingredientes base: harina, agua de cocción, aceite de oliva, sal y masa madre (dar punto)."},
+      {texto:"Incorporar la remolacha en cubos al final del amasado."},
+      {texto:"Reposo de 2 horas dando plegados cada 30 minutos."},
+      {texto:"Dividir la masa de acuerdo al peso deseado y plegar cada pieza de 2 a 3 veces a fin de generar fuerza."},
+      {texto:"Fermentación en frío de 12 a 18 horas. Moldear o formar cada pan."},
+      {texto:"Colocar en lata engrasada o enharinada."},
+      {texto:"Fermentación final de 1 a 2 horas, a una temperatura de 30 °C y una humedad relativa de 60%."},
+      {texto:"Espolvorear con harina y colocar una rama de hierbabuena. Hornear a una temperatura según el tamaño."},
+    
     ],
-    imagen: "/image/masaMadre.jpeg"
+    imagen: "/image/pan-de-remolacha.jpg"
   }
 ];
 
@@ -623,6 +544,7 @@ const Recetas: React.FC = () => {
   return (
     <div className="recetas">
       <Navbar />
+      <PanesFlotantes cantidad={16} top="0" variante="figuras" />
       <div className="recetas-content">
         {!selectedReceta ? (
           <div className="container">

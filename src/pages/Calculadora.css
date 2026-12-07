@@ -1,6 +1,29 @@
 .calculadora-container {
-  min-height: 100vh;
-  padding: 2rem 1rem 4rem;
+  height: calc(100vh - 190px); /* Pantalla menos la altura del footer → sin scroll */
+  padding: 1.5rem 1rem 2rem;
+  background-color: #F5F3F0;
+  position: relative;
+  overflow: hidden;
+}
+
+.calculadora-container::before {
+  display: none;
+}
+
+/* Figuras flotantes detrás del contenido (sin tapar las tarjetas) */
+.calculadora-container .flotantes-fondo {
+  z-index: 0;
+}
+
+/* Avatar balanza — esquina inferior derecha, arriba del footer */
+.avatar-balanza {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 550px;
+  height: auto;
+  z-index: 5;
+  pointer-events: none;
 }
 
 .calculadora-grid {
@@ -9,6 +32,8 @@
   gap: 2rem;
   max-width: 1000px;
   margin: 0 auto;
+  position: relative;
+  z-index: 1;
 }
 
 .calculadora-card {
@@ -156,9 +181,6 @@
 .resultado-card {
   background: #00304D;
   color: white;
-  align-self: start;
-  position: sticky;
-  top: 130px;
 }
 
 .resultado-card .calculadora-header {
@@ -235,12 +257,36 @@
 
 /* Responsive */
 @media (max-width: 768px) {
+  .calculadora-container {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible; /* En móvil sí hay scroll */
+  }
+
   .calculadora-grid {
     grid-template-columns: 1fr;
   }
 
-  .resultado-card {
-    position: static;
+  .avatar-balanza {
+    width: 180px;
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .avatar-balanza {
+    width: 120px;
+  }
+}
+
+/* Pantallas de poca altura: permitir scroll para no cortar el contenido */
+@media (max-height: 750px) {
+  .calculadora-container {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
   }
 }
 

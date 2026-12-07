@@ -4,7 +4,7 @@
   height: 100vh;
   margin-top: 0;
   padding-top: 0;
-  background-image: url('/image/fondoHeader.jpeg');
+  background-image: url('/image/home.2026.jpeg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -21,9 +21,9 @@
   z-index: 2;
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.4) 0%,
-    rgba(0, 0, 0, 0.3) 50%,
-    rgba(0, 0, 0, 0.5) 100%
+    rgba(255, 255, 255, 0.5) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    rgba(255, 255, 255, 0.6) 100%
   );
 }
 
@@ -38,25 +38,91 @@
   justify-content: space-between;
 }
 
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.sena-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: #00304D;
+  border-radius: 12px;
+  padding: 12px 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  width: fit-content;
+  max-width: 500px;
+  animation: aparecerDesdeArriba 0.8s ease-out 0.2s both;
+}
+
+.sena-card-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sena-card-titulo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.sena-card-subtitulo {
+  font-size: 18px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.sena-card-logo {
+  display: flex;
+  align-items: center;
+}
+
+.sena-card-logo img {
+  height: 120px;
+  width: auto;
+  object-fit: contain;
+}
+
 .year-badge {
-  background-color: #F5A623;
+  margin-left: auto;
+  background-color: #00304D;
   border-radius: 50px;
   padding: 20px 40px;
   width: fit-content;
   text-align: center;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  animation: aparecerDesdeArriba 0.8s ease-out 0.4s both;
 }
 
 .year {
-  font-size: 80px;
+  font-size: 100px;
   font-weight: 900;
-  color: white;
+  color: #FFA500;
   line-height: 0.9;
   letter-spacing: -2px;
+  animation: cambiarColor 2s ease-in-out infinite alternate;
+}
+
+@keyframes cambiarColor {
+  0% {
+    color: #FFA500;
+  }
+  100% {
+    color: #ffffff;
+  }
 }
 
 .location {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 600;
   color: white;
   margin-top: 5px;
@@ -73,24 +139,30 @@
 }
 
 .topics {
-  position: absolute;
-  right: 60px;
-  top: -5%;
-  transform: translateY(0);
-  text-align: right;
+  margin: 30px auto 0;
   color: white;
   max-width: 400px;
+  text-align: center;
+}
+
+.topic-title-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
 }
 
 .topic-title {
   font-size: 42px;
   font-weight: 900;
-  color: #efae47;
-  margin-bottom: 25px;
+  color: #00304D;
   line-height: 1;
   font-style: italic;
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  margin: 0 0 20px 0;
 }
+
+
 
 .topic-item {
   font-size: 32px;
@@ -103,7 +175,7 @@
 }
 
 .topic-item.highlight {
-  color: #F5A623;
+  color: #00304D;
 }
 
 .title-section {
@@ -121,6 +193,26 @@
   margin-bottom: 20px;
   letter-spacing: 1px;
   transform: rotate(-5deg);
+  animation: rebote 1s ease-out 0.8s both;
+  opacity: 0;
+}
+
+@keyframes rebote {
+  0% {
+    opacity: 0;
+    transform: rotate(-5deg) scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(-5deg) scale(1.2);
+  }
+  70% {
+    transform: rotate(-5deg) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-5deg) scale(1);
+  }
 }
 
 .main-title {
@@ -133,12 +225,14 @@
 .title-masa {
   font-size: clamp(56px, 13vw, 180px);
   font-weight: 900;
-  color: #F5A623;
+  color: #00304D;
   line-height: 0.85;
   letter-spacing: -5px;
   text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.3);
   font-style: italic;
   max-width: 100%;
+  animation: aparecerTexto 1s ease-out both;
+  opacity: 0;
 }
 
 .title-madre {
@@ -150,6 +244,30 @@
   text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.3);
   font-style: italic;
   max-width: 100%;
+  animation: aparecerTexto 1s ease-out 0.3s both;
+  opacity: 0;
+}
+
+@keyframes aparecerTexto {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aparecerDesdeArriba {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .subtitle {
@@ -160,6 +278,8 @@
   padding: 12px 40px;
   border-radius: 30px;
   display: inline-block;
+  animation: aparecerTexto 1s ease-out 0.6s both;
+  opacity: 0;
   max-width: 90vw;
   box-sizing: border-box;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
@@ -175,7 +295,7 @@
 .sena-logo {
   width: 150px;
   height: auto;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
 }
 
 @media (max-width: 1400px) {

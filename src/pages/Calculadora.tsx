@@ -1,5 +1,6 @@
 import { useMemo, useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
+import PanesFlotantes from "../components/PanesFlotantes";
 import "./Calculadora.css";
 
 type Unidad = "g" | "kg" | "lb";
@@ -122,6 +123,7 @@ export default function CalculadoraMasa() {
   return (
     <div className="calculadora-container">
       <Navbar />
+      <PanesFlotantes cantidad={8} top="0" variante="figuras" factorDuracion={0.5} />
       <div className="calculadora-grid">
         {/* FORMULARIO */}
         <section className="calculadora-card">
@@ -213,18 +215,6 @@ export default function CalculadoraMasa() {
             </div>
           </div>
 
-          {/* INFORMACIÓN DE SAL */}
-          <div className="sal-info">
-            <span className="sal-icon"></span>
-
-            <div>
-              <strong>Sal calculada automáticamente</strong>
-              <p>
-                Se utiliza un estándar del 2% respecto a la cantidad
-                de harina.
-              </p>
-            </div>
-          </div>
         </section>
 
         {/* RESULTADOS */}
@@ -289,15 +279,14 @@ export default function CalculadoraMasa() {
             </strong>
           </div>
 
-          {/* CONSEJO */}
-          <div className="consejo">
-            <strong>Consejo:</strong> el tiempo de fermentación es
-            aproximado. Observa la masa: debe aumentar de volumen y
-            presentar señales de fermentación, como burbujas y una
-            textura más aireada.
-          </div>
         </section>
       </div>
+
+      <img
+        src="/image/avatar-balanza.png"
+        alt="Balanza"
+        className="avatar-balanza"
+      />
     </div>
   );
 }

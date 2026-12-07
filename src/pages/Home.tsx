@@ -1,56 +1,54 @@
 import React, { useState, useRef, useEffect, lazy, Suspense } from 'react';
 import Navbar from '../components/Navbar';
 import Header from '../components/Header';
+import PanesFlotantes from '../components/PanesFlotantes';
 import './Home.css';
 
 const MasaMadre3D = lazy(() => import('../components/MasaMadre3D'));
 
 // Importar videos
 const videoMasa = '/videos/comohacerMasa.mp4';
-const videoPan = '/videos/comoHacerPan.mp4';
 
 const Home: React.FC = () => {
-  const [playingVideo, setPlayingVideo] = useState<string | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [showPlayButton, setShowPlayButton] = useState(true);
-  const [currentTime, setCurrentTime] = useState({ video1: 0, video2: 0 });
-  const [duration, setDuration] = useState({ video1: 0, video2: 0 });
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [visibleSteps, setVisibleSteps] = useState<Set<number>>(new Set());
+  const [paso10SoundEnabled, setPaso10SoundEnabled] = useState(false);
+  const [masa3dVisible, setMasa3dVisible] = useState(false);
+  const masa3dRef = useRef<HTMLDivElement>(null);
   const video1Ref = useRef<HTMLVideoElement>(null);
-  const video2Ref = useRef<HTMLVideoElement>(null);
   const videoWrapper1Ref = useRef<HTMLDivElement>(null);
-  const videoWrapper2Ref = useRef<HTMLDivElement>(null);
   const hoverTimeoutRef = useRef<number | null>(null);
   const progressIntervalRef = useRef<number | null>(null);
+  const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const togglePlay = (videoId: string) => {
-    const video = videoId === 'video1' ? video1Ref.current : video2Ref.current;
-    
+  const togglePlay = () => {
+    const video = video1Ref.current;
+
     if (!video) return;
-    
+
     if (video.paused) {
       video.play();
-      setPlayingVideo(videoId);
+      setIsPlaying(true);
       setShowPlayButton(false);
-      
+
       // Iniciar el seguimiento del progreso
       if (progressIntervalRef.current) {
         clearInterval(progressIntervalRef.current);
       }
-      
+
       progressIntervalRef.current = window.setInterval(() => {
-        if (video) {
-          setCurrentTime(prev => ({
-            ...prev,
-            [videoId]: video.currentTime
-          }));
-        }
+        setCurrentTime(video.currentTime);
       }, 1000);
-      
+
     } else {
       video.pause();
-      setPlayingVideo(null);
+      setIsPlaying(false);
       setShowPlayButton(true);
-      
+
       // Limpiar el intervalo cuando se pausa
       if (progressIntervalRef.current) {
         clearInterval(progressIntervalRef.current);
@@ -58,21 +56,21 @@ const Home: React.FC = () => {
     }
   };
 
-  const handleVideoClick = (e: React.MouseEvent, videoId: string) => {
+  const handleVideoClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    togglePlay(videoId);
+    togglePlay();
   };
 
   const handleVideoEnd = () => {
-    setPlayingVideo(null);
+    setIsPlaying(false);
     setShowPlayButton(true);
     if (progressIntervalRef.current) {
       clearInterval(progressIntervalRef.current);
     }
   };
 
-  const toggleFullscreen = (videoId: string) => {
-    const videoWrapper = videoId === 'video1' ? videoWrapper1Ref.current : videoWrapper2Ref.current;
+  const toggleFullscreen = () => {
+    const videoWrapper = videoWrapper1Ref.current;
     if (!videoWrapper) return;
 
     if (!document.fullscreenElement) {
@@ -88,27 +86,21 @@ const Home: React.FC = () => {
     }
   };
 
-  const handleTimeUpdate = (videoId: string, e: React.SyntheticEvent<HTMLVideoElement>) => {
+  const handleTimeUpdate = (e: React.SyntheticEvent<HTMLVideoElement>) => {
     const video = e.target as HTMLVideoElement;
-    setCurrentTime(prev => ({
-      ...prev,
-      [videoId]: video.currentTime
-    }));
+    setCurrentTime(video.currentTime);
   };
 
-  const handleLoadedMetadata = (videoId: string, e: React.SyntheticEvent<HTMLVideoElement>) => {
+  const handleLoadedMetadata = (e: React.SyntheticEvent<HTMLVideoElement>) => {
     const video = e.target as HTMLVideoElement;
-    setDuration(prev => ({
-      ...prev,
-      [videoId]: video.duration
-    }));
+    setDuration(video.duration);
   };
 
-  const handleProgressBarClick = (e: React.MouseEvent<HTMLDivElement>, videoId: string) => {
-    const video = videoId === 'video1' ? video1Ref.current : video2Ref.current;
+  const handleProgressBarClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const video = video1Ref.current;
     const progressBar = e.currentTarget;
     if (!video || !progressBar) return;
-    
+
     const rect = progressBar.getBoundingClientRect();
     const pos = (e.clientX - rect.left) / rect.width;
     video.currentTime = pos * video.duration;
@@ -126,16 +118,72 @@ const Home: React.FC = () => {
     };
   }, []);
 
+  // IntersectionObserver para animar pasos al bajar
+  useEffect(() => {
+    // Fallback: si el navegador no soporta IntersectionObserver, mostrar todo
+    if (!('IntersectionObserver' in window)) {
+      setVisibleSteps(new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const stepIndex = parseInt(entry.target.getAttribute('data-step') || '0');
+          setVisibleSteps(prev => {
+            const next = new Set(prev);
+            if (entry.isIntersecting) {
+              next.add(stepIndex);
+            } else {
+              next.delete(stepIndex); // Se resetea al salir → se re-anima al volver
+            }
+            return next;
+          });
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    stepRefs.current.forEach((ref) => {
+      if (ref) observer.observe(ref);
+    });
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  // Cargar el frasco 3D solo cuando la sección se acerca al viewport
+  useEffect(() => {
+    const el = masa3dRef.current;
+    if (!el) return;
+    if (!('IntersectionObserver' in window)) {
+      setMasa3dVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setMasa3dVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '300px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const handleVideoWrapperHover = () => {
-    if (playingVideo) {
+    if (isPlaying) {
       setShowPlayButton(true);
-      
+
       if (hoverTimeoutRef.current) {
         clearTimeout(hoverTimeoutRef.current);
       }
-      
+
       hoverTimeoutRef.current = setTimeout(() => {
-        if (playingVideo) {
+        if (isPlaying) {
           setShowPlayButton(false);
         }
       }, 2000);
@@ -152,6 +200,7 @@ const Home: React.FC = () => {
     <div className="home">
       <Navbar />
       <Header />
+      <PanesFlotantes cantidad={14} top="0" variante="figuras" />
 
       {/* Aquí se pueden agregar más secciones de la página home */}
       <section className="home-content">
@@ -160,31 +209,20 @@ const Home: React.FC = () => {
             <div className="masa-madre-content">
               <div className="title-with-icon">
                 <div className="section-title-container">
-                  <h2 className="section-title-line1">¿QUÉ ES LA</h2>
-                  <h2 className="section-title-line2">MASA MADRE?</h2>
+                  <h2 className="section-title-line1">¿Qué es la</h2>
+                  <h2 className="section-title-line2">masa madre?</h2>
                 </div>
               </div>
 
-              {/* Frasco 3D interactivo: fermentación en vivo */}
-              <section className="masa-3d-section">
-                <div className="masa-3d-content">
-                  <p className="masa-3d-subtitle">Observa la fermentación en vivo </p>
-                </div>
-                <div className="masa-3d-canvas">
-                  <Suspense fallback={<div className="masa-3d-loading">Cargando...</div>}>
-                    <MasaMadre3D />
-                  </Suspense>
-                </div>
-              </section>
               <p className="masa-madre-description">
                 La masa madre es un fermento compuesto por harina y agua que no contiene ningún tipo de 
                 levadura añadida sino que es la propia harina, en la que hay contenidas un sinfín de levaduras 
                 y bacterias, la que provoca la fermentación de la masa de manera espontánea.
               </p>
             </div>
-            <div className="masa-madre-image-container">
-              <img src="/image/masaMadre.jpeg" alt="Masa Madre" className="masa-madre-main-img" />
-              
+
+            <div className="masa-madre-imagen">
+              <img src="/image/masaMadre.jpeg" alt="Masa Madre" className="masa-madre-img-home" />
             </div>
           </div>
         </div>
@@ -193,53 +231,69 @@ const Home: React.FC = () => {
       {/* Sección: Cómo hacer masa madre */}
       <section className="como-hacer-section">
         <div className="como-hacer-content">
-          {/* Video a la izquierda */}
+          {/* Título y descripción a la izquierda */}
+          <div className="description-wrapper">
+            <div className="title-container">
+              <h2 className="como-hacer-title-line1">¿Cómo hacer</h2>
+              <h2 className="como-hacer-title-line2">masa madre?</h2>
+            </div>
+            
+            <div className="description-container">
+              <p className="como-hacer-detalle">
+                La masa madre es un fermento natural compuesto por harina y agua que no contiene ningún tipo de levadura añadida. 
+                Es un ser vivo que necesita cuidados y atención, pero que te recompensará con un pan con un sabor y textura inigualables.
+              </p>
+            </div>
+          </div>
+
+          {/* Video a la derecha */}
           <div className="video-container">
             <div 
               ref={videoWrapper1Ref}
-              className={`video-wrapper ${playingVideo === 'video1' ? 'playing' : ''} ${isFullscreen ? 'fullscreen' : ''}`}
-              onClick={() => togglePlay('video1')}
+              className={`video-wrapper ${isPlaying ? 'playing' : ''} ${isFullscreen ? 'fullscreen' : ''}`}
+              onClick={togglePlay}
               onMouseEnter={handleVideoWrapperHover}
-              onMouseLeave={() => playingVideo && setShowPlayButton(false)}
+              onMouseLeave={() => isPlaying && setShowPlayButton(false)}
             >
-              <video 
+              <video
                 ref={video1Ref}
                 className="video-player"
-                onClick={(e) => handleVideoClick(e, 'video1')}
+                preload="metadata"
+                onClick={handleVideoClick}
                 onEnded={handleVideoEnd}
-                onTimeUpdate={(e) => handleTimeUpdate('video1', e)}
-                onLoadedMetadata={(e) => handleLoadedMetadata('video1', e)}
+                onTimeUpdate={handleTimeUpdate}
+                onLoadedMetadata={handleLoadedMetadata}
               >
                 <source src={videoMasa} type="video/mp4" />
                 Tu navegador no soporta el elemento de video.
               </video>
               <div className="video-controls">
-                <div className="progress-bar" onClick={(e) => handleProgressBarClick(e, 'video1')}>
-                  <div 
-                    className="progress" 
-                    style={{ width: `${(currentTime.video1 / (duration.video1 || 1)) * 100}%` }}
+                <div className="progress-bar" onClick={handleProgressBarClick}>
+                  <div
+                    className="progress"
+                    style={{ width: `${(currentTime / (duration || 1)) * 100}%` }}
                   ></div>
                 </div>
                 <div className="time-display">
-                  {formatTime(currentTime.video1)} / {formatTime(duration.video1)}
+                  {formatTime(currentTime)} / {formatTime(duration)}
                 </div>
                 <div className="control-buttons">
-                  <div 
-                    className={`play-pause-btn ${playingVideo === 'video1' && showPlayButton ? 'visible' : ''}`}
+                  <div
+                    className={`play-pause-btn ${isPlaying && showPlayButton ? 'visible' : ''}`}
                     onClick={(e) => {
                       e.stopPropagation();
-                      togglePlay('video1');
+                      togglePlay();
                     }}
                   >
                     <div className="play-icon">
-                      {playingVideo === 'video1' ? '❚❚' : '▶'}
+                      {isPlaying ? '❚❚' : '▶'}
                     </div>
                   </div>
-                  <button 
-                    className="fullscreen-btn" 
+                  <button
+                    className="fullscreen-btn"
                     onClick={(e) => {
                       e.stopPropagation();
-                      toggleFullscreen('video1');
+                      toggleFullscreen();
                     }}
                     aria-label="Pantalla completa"
                   >
@@ -249,24 +303,6 @@ const Home: React.FC = () => {
               </div>
             </div>
           </div>
-          
-          {/* Título y descripción a la derecha */}
-          <div className="description-wrapper">
-            <div className="title-container">
-              <h2 className="como-hacer-title-line1">¿CÓMO HACER</h2>
-              <h2 className="como-hacer-title-line2">MASA MADRE?</h2>
-            </div>
-            
-            <div className="description-container">
-              <p className="como-hacer-description">
-                Hacer una masa madre en casa es muy sencillo
-              </p>
-              <p className="como-hacer-detalle">
-                La masa madre es un fermento natural compuesto por harina y agua que no contiene ningún tipo de levadura añadida. 
-                Es un ser vivo que necesita cuidados y atención, pero que te recompensará con un pan con un sabor y textura inigualables.
-              </p>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -274,71 +310,93 @@ const Home: React.FC = () => {
       <section className="pan-masa-madre-section">
         <div className="container">
           <div className="pan-masa-madre-content">
-            <div className="pan-masa-madre-title-container">
-              <h2 className="pan-masa-madre-title-line1">PAN CON</h2>
-              <h2 className="pan-masa-madre-title-line2">MASA MADRE</h2>
-            </div>
-            <p className="pan-masa-madre-description">
-              Así se puede hacer un pan con masa madre
-            </p>
-            <div className="video-container">
-              <div 
-                ref={videoWrapper2Ref}
-                className={`video-wrapper ${playingVideo === 'video2' ? 'playing' : ''} ${isFullscreen ? 'fullscreen' : ''}`}
-                onClick={() => togglePlay('video2')}
-                onMouseEnter={handleVideoWrapperHover}
-                onMouseLeave={() => playingVideo && setShowPlayButton(false)}
-              >
-                <video 
-                  ref={video2Ref}
-                  className="video-player"
-                  onClick={(e) => handleVideoClick(e, 'video2')}
-                  onEnded={handleVideoEnd}
-                  onTimeUpdate={(e) => handleTimeUpdate('video2', e)}
-                  onLoadedMetadata={(e) => handleLoadedMetadata('video2', e)}
-                >
-                  <source src={videoPan} type="video/mp4" />
-                  Tu navegador no soporta el elemento de video.
-                </video>
-                <div className="video-controls">
-                  <div className="progress-bar" onClick={(e) => handleProgressBarClick(e, 'video2')}>
-                    <div 
-                      className="progress" 
-                      style={{ width: `${(currentTime.video2 / (duration.video2 || 1)) * 100}%` }}
-                    ></div>
-                  </div>
-                  <div className="time-display">
-                    {formatTime(currentTime.video2)} / {formatTime(duration.video2)}
-                  </div>
-                  <div className="control-buttons">
-                    <div 
-                      className={`play-pause-btn ${playingVideo === 'video2' && showPlayButton ? 'visible' : ''}`}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        togglePlay('video2');
-                      }}
-                    >
-                      <div className="play-icon">
-                        {playingVideo === 'video2' ? '❚❚' : '▶'}
-                      </div>
-                    </div>
-                    <button 
-                      className="fullscreen-btn" 
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        toggleFullscreen('video2');
-                      }}
-                      aria-label="Pantalla completa"
-                    >
-                      ⛶
-                    </button>
-                  </div>
-                </div>
+            {/* Frasco 3D interactivo: fermentación en vivo */}
+            <section className="masa-3d-section">
+              <div className="masa-3d-canvas" ref={masa3dRef}>
+                {masa3dVisible && (
+                  <Suspense fallback={<div className="masa-3d-loading">Cargando...</div>}>
+                    <MasaMadre3D />
+                  </Suspense>
+                )}
               </div>
-            </div>
+              <div className="masa-3d-content">
+                <div className="pan-masa-madre-title-container">
+                  <h2 className="pan-masa-madre-title-line1">Pan con</h2>
+                  <h2 className="pan-masa-madre-title-line2">masa madre</h2>
+                </div>
+                <p className="masa-3d-subtitle">Observa la fermentación en vivo.</p>
+                <p className="masa-madre-description">
+                  La masa madre es una mezcla viva de harina y agua que fermenta de forma natural, sin levaduras comerciales. 
+                  Aunque toma unos días activarla, solo requiere un poco de paciencia y cuidado diario para transformar 
+                  tus recetas en panes artesanales con sabor y textura únicos.
+                </p>
+              </div>
+            </section>
           </div>
         </div>
       </section>
+
+      {/* Sección: Pasos paso a paso */}
+      <section className="pasos-section">
+        <div className="container">
+          {[
+            { step: 1, text: "Verifica que tu masa madre esté activa. Debe haber duplicado su tamaño y tener burbujas en la superficie.", video: "/videos/paso1.mp4" },
+            { step: 2, text: "Mezcla la harina con el agua y la masa madre activa hasta formar una masa homogénea.", video: "/videos/paso2.mp4" },
+            { step: 3, text: "Deja reposar la masa 30 minutos para que la harina se hidrate y el gluten se desarrolle naturalmente.", video: "/videos/paso3.mp4" },
+            { step: 4, text: "Añade la sal y trabaja la masa hasta que quede más fuerte, elástica y suave al tacto.", video: "/videos/paso4.mp4" },
+            { step: 5, text: "Deja fermentar la masa hasta que aumente de volumen, esté aireada y presente burbujas.", video: "/videos/paso5.mp4" },
+            { step: 6, text: "Dale forma a la masa según el tipo de pan que desees preparar (hogaza, baguette, etc.).", video: "/videos/paso6.mp4" },
+            { step: 7, text: "Realiza un segundo descanso para que la masa recupere tensión y se estabilice.", video: "/videos/paso7.mp4" },
+            { step: 8, text: "Haz cortes o incisiones en la superficie para permitir que el pan se expanda al hornear.", video: "/videos/paso8.mp4" },
+            { step: 9, text: "Hornea a temperatura alta para obtener una corteza crujiente y dorada.", video: "/videos/paso9.mp4" },
+            { step: 10, text: "Así luce el proceso y el resultado final de la variedad de panes elaborados con masa madre.", video: "/videos/Paso_10.mp4" },
+          ].map((item, index) => (
+            <div
+              key={item.step}
+              ref={(el) => { stepRefs.current[index] = el }}
+              data-step={item.step}
+              className={`paso-fila ${visibleSteps.has(item.step) ? 'visible' : ''}`}
+            >
+              <div className="paso-texto">
+                <h3 className="paso-numero">PASO {item.step}</h3>
+                <p className="paso-descripcion">{item.text}</p>
+              </div>
+              <div className="paso-flecha">
+                <img src="/image/flecha-pasos.png" alt="Flecha" className="flecha-img" />
+              </div>
+              <div className="paso-video">
+                <video
+                  className="paso-video-player"
+                  autoPlay
+                  muted={item.step !== 10 || !paso10SoundEnabled}
+                  loop
+                  playsInline
+                  onClick={() => item.step === 10 && setPaso10SoundEnabled(true)}
+                >
+                  <source src={item.video} type="video/mp4" />
+                </video>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <a
+        className="blog-aviso"
+        href="https://senasoachacide.blogspot.com/p/blog-page_98.html"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span className="blog-aviso-icono">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1z" />
+            <path d="M15 9a4 4 0 0 1 0 6" />
+            <path d="M18 6a8 8 0 0 1 0 12" />
+          </svg>
+        </span>
+        <span className="blog-aviso-texto">Conoce más sobre CDIEC</span>
+        <span className="blog-aviso-boton">Visitar blog ↗</span>
+      </a>
     </div>
   );
 };

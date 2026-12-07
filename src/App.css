@@ -32,7 +32,7 @@ body::before {
   left: 0;
   right: 0;
   bottom: 0;
-  background: url('/image/fondo_pagina.png') center/cover no-repeat fixed;
+  background: url('/image/Fondo.png') center/cover no-repeat fixed;
   background-attachment: fixed;
   z-index: -2;
   opacity: 0.7; /* Ajusta la opacidad de la imagen de fondo */
@@ -57,8 +57,7 @@ body::after {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(1px);
+  background: rgba(245, 245, 245, 0.85);
 }
 
 /* Contenedor principal */

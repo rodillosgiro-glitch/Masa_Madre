@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- masa en beige claro (con hueco transparente) -->
+  <path fill="#EDD9B5" fill-rule="evenodd"
+    d="M100 8 a92 92 0 1 0 .1 0 Z M100 66 a34 34 0 1 1 -.1 0 Z"/>
+  <!-- cobertura en beige más oscuro (con hueco transparente) -->
+  <path fill="#D9C6A0" fill-rule="evenodd"
+    d="M100 18 a82 82 0 1 0 .1 0 Z M100 66 a34 34 0 1 1 -.1 0 Z"/>
+  <!-- sprinkles en tonos beige/crema -->
+  <g stroke-linecap="round" stroke-width="5">
+    <path d="M98 28 l8 4" stroke="#F7EEDD"/>
+    <path d="M138 38 l8 -6" stroke="#C4AB7E"/>
+    <path d="M162 66 l6 8" stroke="#F7EEDD"/>
+    <path d="M170 106 l-6 4" stroke="#F7EEDD"/>
+    <path d="M148 142 l6 6" stroke="#C4AB7E"/>
+    <path d="M112 162 l4 8" stroke="#F7EEDD"/>
+    <path d="M74 158 l-6 -4" stroke="#C4AB7E"/>
+    <path d="M46 138 l5 4" stroke="#F7EEDD"/>
+    <path d="M32 102 l-6 -3" stroke="#F7EEDD"/>
+    <path d="M42 62 l6 5" stroke="#C4AB7E"/>
+    <path d="M68 38 l-4 -6" stroke="#F7EEDD"/>
+    <path d="M122 26 l6 4" stroke="#C4AB7E"/>
+    <path d="M84 118 l6 3" stroke="#F7EEDD"/>
+    <path d="M120 128 l-6 4" stroke="#F7EEDD"/>
+    <path d="M60 96 l4 6" stroke="#C4AB7E"/>
+    <path d="M140 94 l-5 -4" stroke="#F7EEDD"/>
+    <path d="M100 80 l5 3" stroke="#C4AB7E"/>
+  </g>
+</svg>
