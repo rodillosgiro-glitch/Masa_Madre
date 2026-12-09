@@ -255,13 +255,13 @@ const recetasData: Receta[] = [
  {
   id: 8,
   slug: "pan-de-ahuyama",
-  nombre: "PAN DE AUYAMA",
+  nombre: "PAN DE AHUYAMA",
   tiempo: "4-5 horas",
   dificultad: "Intermedio",
   imagenPortada: "/image/pan-de-ahuyama.jpg",
   ingredientes: [
     {cantidad:"1000 gramos", item: "harina de trigo"},
-    {cantidad:"400 gramos", item: "auyama"},
+    {cantidad:"400 gramos", item: "ahuyama"},
     {cantidad:"400 gramos", item: "masa madre"},
     {cantidad:"400 ml", item:"agua"},
     {cantidad:"22 gramos", item:"sal"},
@@ -271,7 +271,7 @@ const recetasData: Receta[] = [
 
   ],
   pasos: [
-    {texto: "Mezcla la harina, la masa madre, el puré de auyama, la miel y la mayor parte del agua. Deja reposar 40 minutos."},
+    {texto: "Mezcla la harina, la masa madre, el puré de ahuyama, la miel y la mayor parte del agua. Deja reposar 40 minutos."},
     {texto: "Añade la sal y amasa hasta que la masa esté homogénea."},
     {texto: "Incorpora el aceite de oliva y las semillas de calabaza."},
     {texto: "Acondiciona la masa y deja reposar 2 horas con plegados cada 30 minutos."},

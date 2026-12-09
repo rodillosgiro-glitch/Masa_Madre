@@ -629,6 +629,20 @@
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
+
+  .receta-contenido {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .receta-header h1 {
+    font-size: 2rem;
+  }
+
+  .receta-meta {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
   
   .card-image-container {
     height: 150px;
@@ -685,7 +699,35 @@
   .recetas-grid {
     gap: 1rem;
   }
-  
+
+  .receta-detalle {
+    padding: 1.2rem;
+  }
+
+  .receta-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .receta-meta {
+    gap: 0.8rem;
+  }
+
+  .receta-meta span {
+    font-size: 0.95rem;
+  }
+
+  .paso {
+    padding-left: 2.5rem;
+  }
+
+  .paso-contenido {
+    padding: 1rem;
+  }
+
+  .ingredientes-lista .cantidad {
+    min-width: 100px;
+  }
+
   .card-image-container {
     height: 120px;
   }

@@ -1,7 +1,7 @@
 .header {
   position: relative;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
   margin-top: 0;
   padding-top: 0;
   background-image: url('/image/home.2026.jpeg');
@@ -13,11 +13,8 @@
 }
 
 .header-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
+  position: relative;
   width: 100%;
-  height: 100%;
   z-index: 2;
   background: linear-gradient(
     to bottom,
@@ -31,7 +28,7 @@
   position: relative;
   z-index: 3;
   width: 100%;
-  height: 100%;
+  min-height: 100vh;
   padding: 40px 60px;
   display: flex;
   flex-direction: column;
@@ -295,13 +292,14 @@
 .sena-logo {
   width: 150px;
   height: auto;
+  margin-bottom: 30px;
   filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
 }
 
 @media (max-width: 1400px) {
   .title-masa,
   .title-madre {
-    font-size: 140px;
+    font-size: 120px;
   }
 
   .topic-title {
@@ -310,6 +308,18 @@
 
   .topic-item {
     font-size: 28px;
+  }
+
+  .year {
+    font-size: 70px;
+  }
+
+  .year-badge {
+    padding: 16px 32px;
+  }
+
+  .sena-card-logo img {
+    height: 90px;
   }
 }
 
@@ -355,6 +365,23 @@
     padding: 20px 30px;
   }
 
+  .sena-card {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .sena-card-titulo {
+    font-size: 15px;
+  }
+
+  .sena-card-subtitulo {
+    font-size: 12px;
+  }
+
+  .sena-card-logo img {
+    height: 60px;
+  }
+
   .year {
     font-size: 50px;
   }
@@ -389,6 +416,18 @@
 @media (max-width: 480px) {
   .header-content {
     padding: 20px 15px;
+  }
+
+  .sena-card-titulo {
+    font-size: 13px;
+  }
+
+  .sena-card-subtitulo {
+    font-size: 11px;
+  }
+
+  .sena-card-logo img {
+    height: 48px;
   }
 
   .year-badge {

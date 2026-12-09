@@ -256,11 +256,26 @@
 }
 
 /* Responsive */
+@media (max-width: 1400px) {
+  .calculadora-container {
+    height: auto;
+    min-height: calc(100vh - 160px);
+    padding-bottom: 280px; /* Espacio reservado para el avatar */
+  }
+
+  .avatar-balanza {
+    width: 240px;
+    bottom: 16px;
+    right: 16px;
+  }
+}
+
 @media (max-width: 768px) {
   .calculadora-container {
     height: auto;
     min-height: 100vh;
     overflow: visible; /* En móvil sí hay scroll */
+    padding-bottom: 210px; /* Espacio reservado para el avatar */
   }
 
   .calculadora-grid {
@@ -269,15 +284,19 @@
 
   .avatar-balanza {
     width: 180px;
-    position: fixed;
-    bottom: 10px;
-    right: 10px;
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
   }
 }
 
 @media (max-width: 480px) {
   .avatar-balanza {
     width: 120px;
+  }
+
+  .calculadora-container {
+    padding-bottom: 150px;
   }
 }
 
@@ -292,7 +311,7 @@
 
 @media (max-width: 480px) {
   .calculadora-container {
-    padding: 1rem 0.5rem 3rem;
+    padding: 1rem 0.5rem 150px;
   }
 
   .calculadora-card {
