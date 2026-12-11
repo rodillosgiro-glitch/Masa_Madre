@@ -349,7 +349,7 @@ const Home: React.FC = () => {
             { step: 7, text: "Realiza un segundo descanso para que la masa recupere tensión y se estabilice.", video: "/videos/paso7.mp4" },
             { step: 8, text: "Haz cortes o incisiones en la superficie para permitir que el pan se expanda al hornear.", video: "/videos/paso8.mp4" },
             { step: 9, text: "Hornea a temperatura alta para obtener una corteza crujiente y dorada.", video: "/videos/paso9.mp4" },
-            { step: 10, text: "Así luce el proceso y el resultado final de la variedad de panes elaborados con masa madre.", video: "/videos/Paso_10.mp4" },
+            { step: 10, title: "RESULTADO", text: "Así se ve el impacto de la masa madre en 600 panaderías populares fortalecidas en toda Colombia, integrando el saber tradicional con una cadena de valor sostenible.", video: "/videos/SENA-SOACHA.mp4" },
           ].map((item, index) => (
             <div
               key={item.step}
@@ -358,7 +358,7 @@ const Home: React.FC = () => {
               className={`paso-fila ${visibleSteps.has(item.step) ? 'visible' : ''}`}
             >
               <div className="paso-texto">
-                <h3 className="paso-numero">PASO {item.step}</h3>
+                <h3 className="paso-numero">{item.title || `PASO ${item.step}`}</h3>
                 <p className="paso-descripcion">{item.text}</p>
               </div>
               <div className="paso-flecha">
