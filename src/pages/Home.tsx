@@ -371,7 +371,14 @@ const Home: React.FC = () => {
                   muted={item.step !== 10 || !paso10SoundEnabled}
                   loop
                   playsInline
-                  onClick={() => item.step === 10 && setPaso10SoundEnabled(true)}
+                  onClick={(e) => {
+                    if (item.step === 10) {
+                      setPaso10SoundEnabled(true);
+                      const video = e.currentTarget;
+                      video.muted = false;
+                      video.play();
+                    }
+                  }}
                 >
                   <source src={item.video} type="video/mp4" />
                 </video>
